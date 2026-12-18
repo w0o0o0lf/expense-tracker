@@ -11,7 +11,10 @@ category=input("enter category:")
 cur.execute("""
     insert into expenses (title,amount,category,date) values (?,?,?,?)""",(tite,amount,category,date.today().isoformat())
             )
+cur.execute("select *from expenses")
+rows = cur.fetchall()
+for row in rows:
+    print (row)
 conn.commit()
 conn.close()
-print("table created")
 
