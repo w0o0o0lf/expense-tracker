@@ -1,0 +1,17 @@
+import sqlite3
+from datetime import date
+conn= sqlite3.connect("expenses.db")
+cur=conn.cursor()
+cur.execute("""
+   CREATE TABLE IF NOT EXISTS expenses (id integer primary key,title text ,amount real,category text,date text)
+""")
+tite=input("enter title:")
+amount=float(input("enter amount:"))
+category=input("enter category:")
+cur.execute("""
+    insert into expenses (title,amount,category,date) values (?,?,?,?)""",(tite,amount,category,date.today().isoformat())
+            )
+conn.commit()
+conn.close()
+print("table created")
+
