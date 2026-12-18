@@ -15,6 +15,10 @@ cur.execute("select *from expenses")
 rows = cur.fetchall()
 for row in rows:
     print (row)
+    print("group category")
+    cur.execute("select category ,sum(amount) from expenses group by category")
+    for category in cur.fetchall():
+        print(category,total)
 conn.commit()
 conn.close()
 
